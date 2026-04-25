@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "shopifyDocs": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:/Users/yannm/Desktop/section-factory/MCP-doc-shopify/dist/index.js"
+      ]
+    }
+  }
+}

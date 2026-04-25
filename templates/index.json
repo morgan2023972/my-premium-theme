@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "hero-premium",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}
