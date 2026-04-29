@@ -1,0 +1,38 @@
+<section class="main-search section-{{ section.id }}" role="region" aria-label="{{ 'templates.search.title' | t }}">
+  <div class="page-width">
+    <h1>{{ 'templates.search.title' | t }}</h1>
+
+    <form action="{{ routes.search_url }}" method="get" role="search">
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'general.search.search' | t }}"
+      >
+      <button type="submit">{{ 'general.search.search' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <ul class="search-results" role="list">
+          {%- for item in search.results -%}
+            <li>
+              <a href="{{ item.url }}">{{ item.title }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p>{{ 'templates.search.no_results' | t }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main search",
+  "tag": "section",
+  "class": "section-main-search",
+  "settings": []
+}
+{% endschema %}

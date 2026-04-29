@@ -1,0 +1,34 @@
+{
+  "general": {
+    "continue_shopping": "Continuer les achats",
+    "page": "Page",
+    "search": {
+      "search": "Rechercher"
+    },
+    "meta": {
+      "language": "Français"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Page introuvable",
+      "subtext": "La page que vous recherchez n'existe pas."
+    },
+    "search": {
+      "title": "Recherche",
+      "no_results": "Aucun résultat trouvé."
+    }
+  },
+  "sections": {
+    "cart": {
+      "title": "Panier",
+      "subtotal": "Sous-total",
+      "empty": "Votre panier est vide."
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "Aucun produit trouvé."
+    }
+  }
+}

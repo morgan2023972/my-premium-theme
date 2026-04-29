@@ -1,0 +1,20 @@
+<section class="main-page section-{{ section.id }}" role="region" aria-label="{{ 'general.page' | t }}">
+  <div class="page-width">
+    {%- if page.title != blank -%}
+      <h1>{{ page.title }}</h1>
+    {%- endif -%}
+
+    <div class="rte">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main page",
+  "tag": "section",
+  "class": "section-main-page",
+  "settings": []
+}
+{% endschema %}

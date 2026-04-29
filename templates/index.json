@@ -1,9 +1,61 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "hero-premium",
-      "settings": {}
+      "blocks": {
+        "badge_hyNAFP": {
+          "type": "badge",
+          "settings": {
+            "text": "Nouveau"
+          }
+        },
+        "button_4DhymK": {
+          "type": "button",
+          "settings": {
+            "label": "Découvrir",
+            "link": "shopify://collections",
+            "style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "badge_hyNAFP",
+        "button_4DhymK"
+      ],
+      "settings": {
+        "heading_tag": "h2",
+        "heading": "Bienvenue dans notre univers",
+        "subheading": "Une expérience premium, pensée pour vous.",
+        "richtext": "",
+        "image": "shopify://shop_images/stream-water-passing-through-cliffs.jpg",
+        "image_priority": true,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "text_color": "#ffffff",
+        "background_color": "#111111",
+        "btn_primary_bg": "#000000",
+        "btn_primary_text": "#ffffff",
+        "btn_secondary_border": "#ffffff",
+        "btn_secondary_text": "#ffffff",
+        "badge_bg": "#ffffff",
+        "badge_text_color": "#000000",
+        "height": "large",
+        "content_align_vertical": "middle",
+        "content_align_horizontal": "left",
+        "text_alignment": "left"
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

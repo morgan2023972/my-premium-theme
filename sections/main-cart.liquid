@@ -1,0 +1,30 @@
+<section class="main-cart section-{{ section.id }}" role="region" aria-label="{{ 'sections.cart.title' | t }}">
+  <div class="page-width">
+    <h1>{{ 'sections.cart.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <ul class="cart-items" role="list">
+        {%- for item in cart.items -%}
+          <li>
+            <a href="{{ item.url }}">{{ item.product.title }}</a>
+            <span> x {{ item.quantity }}</span>
+            <span> - {{ item.final_line_price | money }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <p>{{ 'sections.cart.subtotal' | t }}: {{ cart.total_price | money }}</p>
+    {%- else -%}
+      <p>{{ 'sections.cart.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main cart",
+  "tag": "section",
+  "class": "section-main-cart",
+  "settings": []
+}
+{% endschema %}

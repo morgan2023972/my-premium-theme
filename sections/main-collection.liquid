@@ -1,0 +1,34 @@
+<section class="main-collection section-{{ section.id }}" role="region" aria-label="{{ collection.title | escape }}">
+  <div class="page-width">
+    {%- if collection != blank -%}
+      <h1>{{ collection.title }}</h1>
+
+      {%- if collection.description != blank -%}
+        <div class="rte">
+          {{ collection.description }}
+        </div>
+      {%- endif -%}
+
+      {%- if collection.products_count > 0 -%}
+        <ul class="collection-product-list" role="list">
+          {%- for product in collection.products -%}
+            <li>
+              <a href="{{ product.url }}">{{ product.title }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p>{{ 'collections.general.no_matches' | t }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": []
+}
+{% endschema %}

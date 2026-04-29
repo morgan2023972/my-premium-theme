@@ -1,0 +1,32 @@
+<section class="main-product section-{{ section.id }}" role="region" aria-label="{{ product.title | escape }}">
+  <div class="page-width">
+    {%- if product != blank -%}
+      <h1>{{ product.title }}</h1>
+
+      {%- if product.featured_image != blank -%}
+        {{
+          product.featured_image
+          | image_url: width: 1200
+          | image_tag: loading: 'lazy', widths: '375, 550, 750, 1100, 1200', alt: product.featured_image.alt
+        }}
+      {%- endif -%}
+
+      <div class="product-price">
+        {{ product.price | money }}
+      </div>
+
+      <div class="rte">
+        {{ product.description }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main product",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": []
+}
+{% endschema %}

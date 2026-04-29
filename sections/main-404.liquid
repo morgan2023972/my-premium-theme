@@ -1,0 +1,16 @@
+<section class="main-404 section-{{ section.id }}" role="region" aria-label="{{ 'templates.404.title' | t }}">
+  <div class="page-width">
+    <h1>{{ 'templates.404.title' | t }}</h1>
+    <p>{{ 'templates.404.subtext' | t }}</p>
+    <a href="{{ routes.root_url }}">{{ 'general.continue_shopping' | t }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main 404",
+  "tag": "section",
+  "class": "section-main-404",
+  "settings": []
+}
+{% endschema %}
