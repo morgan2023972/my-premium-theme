@@ -1,9 +1,39 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
   <head>
+    {%- liquid
+      assign seo_title = page_title | default: shop.name
+      assign seo_description = page_description | default: shop.description | default: shop.name
+      assign seo_url = canonical_url | default: request.origin
+      assign seo_image = page_image
+      if seo_image != blank
+        assign seo_image_url = seo_image | image_url: width: 1200
+        unless seo_image_url contains 'http'
+          assign seo_image_url = seo_image_url | prepend: 'https:'
+        endunless
+      endif
+    -%}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{{ page_title | escape }}</title>
+    <meta name="description" content="{{ page_description | default: shop.name | escape }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    <meta property="og:site_name" content="{{ shop.name | escape }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ seo_title | escape }}">
+    <meta property="og:description" content="{{ seo_description | strip_html | strip_newlines | escape }}">
+    <meta property="og:url" content="{{ seo_url | escape }}">
+    {%- if seo_image_url != blank -%}
+      <meta property="og:image" content="{{ seo_image_url | escape }}">
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:image" content="{{ seo_image_url | escape }}">
+    {%- else -%}
+      <meta name="twitter:card" content="summary">
+    {%- endif -%}
+    <meta name="twitter:title" content="{{ seo_title | escape }}">
+    <meta name="twitter:description" content="{{ seo_description | strip_html | strip_newlines | escape }}">
+
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
   </head>
