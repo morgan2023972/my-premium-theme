@@ -1,0 +1,275 @@
+{%- liquid
+  assign image_position = section.settings.image_position | default: 'right'
+  assign background_style = section.settings.background_style | default: 'default'
+  assign spacing_size = section.settings.spacing_size | default: 'medium'
+-%}
+
+<style>
+  .story-split--{{ section.id }} {
+    position: relative;
+  }
+
+  .story-split--{{ section.id }}.story-split--bg-default {
+    background: var(--color-bg, #f6f4ef);
+    color: var(--color-text, #1f1d1a);
+  }
+
+  .story-split--{{ section.id }}.story-split--bg-warm {
+    background: linear-gradient(180deg, #f3eee4 0%, #f8f4ed 100%);
+    color: var(--color-text, #1f1d1a);
+  }
+
+  .story-split--{{ section.id }}.story-split--bg-dark {
+    background: #1f1d1a;
+    color: #f2ede3;
+  }
+
+  .story-split--{{ section.id }}.story-split--space-small {
+    padding-block: clamp(2.25rem, 5vw, 4rem);
+  }
+
+  .story-split--{{ section.id }}.story-split--space-medium {
+    padding-block: var(--section-space-y, clamp(3rem, 7vw, 6.5rem));
+  }
+
+  .story-split--{{ section.id }}.story-split--space-large {
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+
+  .story-split--{{ section.id }} .story-split__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.2rem, 3vw, 2.5rem);
+    align-items: center;
+  }
+
+  .story-split--{{ section.id }} .story-split__media {
+    --media-ratio: 5 / 6;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .story-split--{{ section.id }}.story-split--bg-dark .story-split__media {
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .story-split--{{ section.id }} .story-split__media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .story-split--{{ section.id }} .story-split__content {
+    max-width: 60ch;
+  }
+
+  .story-split--{{ section.id }} .story-split__text {
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .story-split--{{ section.id }} .story-split__button {
+    margin-top: 1.5rem;
+  }
+
+  .story-split--{{ section.id }}.story-split--bg-dark .premium-eyebrow {
+    color: rgba(242, 237, 227, 0.75);
+  }
+
+  .story-split--{{ section.id }}.story-split--bg-dark .premium-heading,
+  .story-split--{{ section.id }}.story-split--bg-dark .story-split__text {
+    color: #f2ede3;
+  }
+
+  .story-split--{{ section.id }}.story-split--bg-dark .premium-button--secondary {
+    color: #f2ede3;
+    border-color: rgba(242, 237, 227, 0.5);
+  }
+
+  @media screen and (min-width: 990px) {
+    .story-split--{{ section.id }} .story-split__grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
+
+    .story-split--{{ section.id }} .story-split__grid.story-split__grid--left .story-split__media-wrap {
+      order: 1;
+    }
+
+    .story-split--{{ section.id }} .story-split__grid.story-split__grid--left .story-split__content-wrap {
+      order: 2;
+    }
+
+    .story-split--{{ section.id }} .story-split__grid.story-split__grid--right .story-split__media-wrap {
+      order: 2;
+    }
+
+    .story-split--{{ section.id }} .story-split__grid.story-split__grid--right .story-split__content-wrap {
+      order: 1;
+    }
+  }
+</style>
+
+<section class="story-split story-split--{{ section.id }} story-split--bg-{{ background_style }} story-split--space-{{ spacing_size }}" aria-label="{{ section.settings.heading | default: section.settings.eyebrow | escape }}">
+  <div class="page-width">
+    <div class="story-split__grid story-split__grid--{{ image_position }}">
+      <div class="story-split__media-wrap">
+        <div class="story-split__media media-ratio">
+          {%- if section.settings.image != blank -%}
+            {%- assign split_alt = section.settings.image_alt | default: section.settings.image.alt | default: section.settings.heading | escape -%}
+            {{
+              section.settings.image
+              | image_url: width: 1800
+              | image_tag:
+                loading: 'lazy',
+                alt: split_alt,
+                widths: '720, 960, 1200, 1600, 1800',
+                sizes: '(min-width: 990px) 52vw, 100vw'
+            }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="story-split__content-wrap">
+        <div class="story-split__content">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="premium-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 class="premium-heading">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.text != blank -%}
+            <div class="story-split__text premium-text">{{ section.settings.text }}</div>
+          {%- endif -%}
+
+          {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+            <div class="story-split__button">
+              <a href="{{ section.settings.button_link }}" class="premium-button premium-button--secondary">
+                {{ section.settings.button_label | escape }}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story split",
+  "tag": "section",
+  "class": "section-story-split",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our atelier story"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Jewelry shaped by hand, stone, and time"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Each piece is crafted in small series with a patient approach to materials, celebrating mineral depth and timeless form.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Discover the story"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background style",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "warm",
+          "label": "Warm"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "spacing_size",
+      "label": "Spacing size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Story split"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index"]
+  }
+}
+{% endschema %}
