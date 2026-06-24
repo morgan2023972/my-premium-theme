@@ -13,12 +13,12 @@ Mettre en place un theme Shopify premium stable et maintenable, puis elever prog
 - Ajouter les locales minimales
 - Assurer un Theme Check sans offense
 
-### Livrables
+### Livrables phase 1
 
 - Base technique fonctionnelle
 - Projet executable avec Shopify CLI
 
-### Definition of Done
+### Definition of Done phase 1
 
 - Performance: temps de chargement initial controle, pas de ressources inutiles ajoutees.
 - Accessibilite: structure semantique de base validee, focus clavier visible sur les elements interactifs.
@@ -32,12 +32,12 @@ Mettre en place un theme Shopify premium stable et maintenable, puis elever prog
 - Ajouter des etats UI essentiels (hover, focus-visible, disabled)
 - Uniformiser les boutons, badges et contenus riches
 
-### Livrables
+### Livrables phase 2
 
 - Base UI reusable
 - Cohesion visuelle multi-sections
 
-### Definition of Done
+### Definition of Done phase 2
 
 - Performance: styles rationalises, pas de duplication CSS evidente entre composants.
 - Accessibilite: contrastes lisibles et etats hover/focus coherents.
@@ -55,11 +55,11 @@ Mettre en place un theme Shopify premium stable et maintenable, puis elever prog
 - Ajouter schemas complets et presets pertinents
 - Valider la flexibilite editor pour chaque section
 
-### Livrables
+### Livrables phase 3
 
 - Bibliotheque de sections utile en production
 
-### Definition of Done
+### Definition of Done phase 3
 
 - Performance: sections configurees pour limiter le poids (images adaptees, logique simple).
 - Accessibilite: sections configurables avec libelles clairs et navigation clavier fonctionnelle.
@@ -73,11 +73,11 @@ Mettre en place un theme Shopify premium stable et maintenable, puis elever prog
 - Ameliorer SEO structurel (heading hierarchy, metadata)
 - Renforcer accessibilite (contrastes, navigation clavier, labels)
 
-### Livrables
+### Livrables phase 4
 
 - Templates prets a usage marchand
 
-### Definition of Done
+### Definition of Done phase 4
 
 - Performance: templates sans rendu superflu ni assets bloques inutiles.
 - Accessibilite: hierarchie des titres, labels et structure de contenu verifies.
@@ -91,11 +91,11 @@ Mettre en place un theme Shopify premium stable et maintenable, puis elever prog
 - Auditer Theme Check + tests manuels multi-devices
 - Stabiliser conventions de code et checklist PR
 
-### Livrables
+### Livrables phase 5
 
 - Theme rapide, fiable, auditable
 
-### Definition of Done
+### Definition of Done phase 5
 
 - Performance: optimisations mesurees appliquees (images, CSS, priorites de chargement).
 - Accessibilite: verification complete des interactions critiques au clavier.
@@ -109,11 +109,11 @@ Mettre en place un theme Shopify premium stable et maintenable, puis elever prog
 - Verifier compatibilite navigateurs cibles
 - Preparer package de release interne
 
-### Livrables
+### Livrables phase 6
 
 - Version candidate publication
 
-### Definition of Done
+### Definition of Done phase 6
 
 - Performance: niveau stable conforme aux objectifs internes de release.
 - Accessibilite: points critiques valides avant livraison.

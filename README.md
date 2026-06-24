@@ -27,7 +27,7 @@ Le projet vise une base premium, maintenable et orientee qualite marketplace, av
 |  |- theme.liquid
 |- locales/
 |  |- en.default.json
-|  |- fr.default.json
+|  |- fr.json
 |- sections/
 |  |- hero-premium.liquid
 |- templates/
