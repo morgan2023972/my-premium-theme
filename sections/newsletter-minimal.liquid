@@ -1,0 +1,321 @@
+<style>
+  .newsletter-minimal--{{ section.id }} {
+    position: relative;
+  }
+
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-default {
+    background: var(--color-bg, #f6f4ef);
+    color: var(--color-text, #1f1d1a);
+  }
+
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-warm {
+    background: linear-gradient(180deg, #f4efe6 0%, #f9f6ef 100%);
+    color: var(--color-text, #1f1d1a);
+  }
+
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-soft {
+    background: linear-gradient(180deg, #f7f4f0 0%, #f2ede7 100%);
+    color: var(--color-text, #1f1d1a);
+  }
+
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-dark {
+    background: #1f1d1a;
+    color: #f2ede3;
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__inner {
+    max-width: 760px;
+  }
+
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--align-center .newsletter-minimal__inner {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__header {
+    margin-bottom: clamp(1rem, 2.8vw, 1.8rem);
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__text {
+    margin: 0;
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__form-wrap {
+    margin-top: clamp(1rem, 2.6vw, 1.4rem);
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__field-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    align-items: start;
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__input {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--color-border, #d9d2c7);
+    border-radius: 999px;
+    padding: 0.72rem 1rem;
+    background: var(--color-surface, #fdfcf9);
+    color: var(--color-text, #1f1d1a);
+    font: inherit;
+    line-height: 1.2;
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__input::placeholder {
+    color: var(--color-text-muted, #6e6a62);
+    opacity: 1;
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__input[aria-invalid='true'] {
+    border-color: #b04c45;
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__input-hint,
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__privacy,
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__error,
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__success {
+    margin-top: 0.6rem;
+    margin-bottom: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__input-hint,
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__privacy {
+    color: var(--color-text-muted, #6e6a62);
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__error {
+    color: #8d3a33;
+  }
+
+  .newsletter-minimal--{{ section.id }} .newsletter-minimal__success {
+    color: #295938;
+  }
+
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-dark .premium-eyebrow {
+    color: rgba(242, 237, 227, 0.76);
+  }
+
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-dark .premium-heading,
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-dark .newsletter-minimal__text,
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-dark .newsletter-minimal__input-hint,
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-dark .newsletter-minimal__privacy {
+    color: #f2ede3;
+  }
+
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-dark .newsletter-minimal__input {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(242, 237, 227, 0.28);
+    color: #f2ede3;
+  }
+
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-dark .newsletter-minimal__input::placeholder {
+    color: rgba(242, 237, 227, 0.72);
+  }
+
+  .newsletter-minimal--{{ section.id }}.newsletter-minimal--bg-dark .premium-button {
+    border-color: rgba(242, 237, 227, 0.48);
+    background: transparent;
+    color: #f2ede3;
+  }
+
+  @media screen and (min-width: 750px) {
+    .newsletter-minimal--{{ section.id }} .newsletter-minimal__field-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.75rem;
+    }
+
+    .newsletter-minimal--{{ section.id }} .newsletter-minimal__button {
+      white-space: nowrap;
+    }
+
+    .newsletter-minimal--{{ section.id }}.newsletter-minimal--align-center .newsletter-minimal__field-row {
+      justify-content: center;
+    }
+  }
+</style>
+
+<section
+  class="newsletter-minimal newsletter-minimal--{{ section.id }} newsletter-minimal--bg-{{ section.settings.background_style }} newsletter-minimal--align-{{ section.settings.alignment }} section-spacing"
+  aria-label="{{ section.settings.heading | default: section.settings.eyebrow | escape }}"
+>
+  <div class="page-width">
+    <div class="newsletter-minimal__inner">
+      <header class="newsletter-minimal__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="premium-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="premium-heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="newsletter-minimal__text premium-text">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </header>
+
+      <div class="newsletter-minimal__form-wrap">
+        {%- form 'customer', id: 'NewsletterMinimal-' | append: section.id -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input type="hidden" name="contact[accepts_marketing]" value="true">
+
+          {%- assign email_error_message = form.errors.messages.email -%}
+          {%- assign has_error = false -%}
+          {%- if email_error_message != blank -%}
+            {%- assign has_error = true -%}
+          {%- endif -%}
+          {%- assign help_id = 'NewsletterMinimalHint-' | append: section.id -%}
+          {%- assign error_id = 'NewsletterMinimalError-' | append: section.id -%}
+          {%- assign success_id = 'NewsletterMinimalSuccess-' | append: section.id -%}
+
+          <div class="newsletter-minimal__field-row">
+            <div>
+              <label class="visually-hidden" for="NewsletterMinimalEmail-{{ section.id }}">Email</label>
+              <input
+                id="NewsletterMinimalEmail-{{ section.id }}"
+                class="newsletter-minimal__input"
+                type="email"
+                name="contact[email]"
+                value="{{ form.email }}"
+                placeholder="{{ section.settings.placeholder | escape }}"
+                autocorrect="off"
+                autocapitalize="off"
+                autocomplete="email"
+                required
+                aria-required="true"
+                {% if has_error %}
+                  aria-invalid="true"
+                  aria-describedby="{{ error_id }} {{ help_id }}"
+                {% elsif form.posted_successfully? %}
+                  aria-describedby="{{ success_id }} {{ help_id }}"
+                {% else %}
+                  aria-describedby="{{ help_id }}"
+                {% endif %}
+              >
+            </div>
+
+            <button class="premium-button newsletter-minimal__button" type="submit" name="commit">
+              {{ section.settings.button_label | escape }}
+            </button>
+          </div>
+
+          <p id="{{ help_id }}" class="newsletter-minimal__input-hint">
+            Renseignez votre email pour recevoir des nouvelles de l'atelier.
+          </p>
+
+          {%- if has_error -%}
+            <p id="{{ error_id }}" class="newsletter-minimal__error" role="alert">
+              {{ form.errors.translated_fields.email | capitalize }} {{ email_error_message }}
+            </p>
+          {%- endif -%}
+
+          {%- if form.posted_successfully? -%}
+            <p id="{{ success_id }}" class="newsletter-minimal__success" role="status">
+              {%- if section.settings.success_message != blank -%}
+                {{ section.settings.success_message | escape }}
+              {%- else -%}
+                Merci pour votre inscription.
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+
+          {%- if section.settings.show_privacy_note and section.settings.privacy_text != blank -%}
+            <p class="newsletter-minimal__privacy">{{ section.settings.privacy_text }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter minimal",
+  "tag": "section",
+  "class": "section-newsletter-minimal",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Recevez nos nouvelles d'atelier"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Un rythme éditorial calme autour des matières, des gestes et des nouvelles collections.</p>"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder",
+      "default": "Votre adresse email"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "S'inscrire"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Merci, votre inscription est confirmée."
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background style",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "warm", "label": "Warm" },
+        { "value": "soft", "label": "Soft" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_privacy_note",
+      "label": "Show privacy note",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "privacy_text",
+      "label": "Privacy text",
+      "default": "<p>Nous respectons votre vie privée. Vous pouvez vous désinscrire à tout moment.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter minimal"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index"]
+  }
+}
+{% endschema %}
