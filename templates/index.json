@@ -9,38 +9,43 @@
  */
 {
   "sections": {
-    "main": {
+    "hero_premium": {
       "type": "hero-premium",
       "blocks": {
-        "badge_hyNAFP": {
+        "badge_intro": {
           "type": "badge",
           "settings": {
-            "text": "Nouveau"
+            "text": "Maison fictive"
           }
         },
-        "button_4DhymK": {
+        "cta_collection": {
           "type": "button",
           "settings": {
-            "label": "Découvrir",
-            "link": "shopify://collections",
+            "label": "Découvrir les collections",
+            "link": "shopify://collections/all",
             "style": "primary"
+          }
+        },
+        "cta_savoir_faire": {
+          "type": "button",
+          "settings": {
+            "label": "Notre savoir-faire",
+            "link": "shopify://pages/notre-histoire",
+            "style": "secondary"
           }
         }
       },
-      "block_order": [
-        "badge_hyNAFP",
-        "button_4DhymK"
-      ],
+      "block_order": ["badge_intro", "cta_collection", "cta_savoir_faire"],
       "settings": {
-        "heading_tag": "h2",
-        "heading": "Bienvenue dans notre univers",
-        "subheading": "Une expérience premium, pensée pour vous.",
-        "richtext": "",
+        "heading_tag": "h1",
+        "heading": "Bijoux artisanaux aux lignes intemporelles",
+        "subheading": "Un luxe discret inspiré par la matière minérale.",
+        "richtext": "<p>Chaque pièce est façonnée en petite série dans notre atelier fictif, avec une attention portée au geste, à la texture et à l'équilibre.</p>",
         "image": "shopify://shop_images/iphone-detects-qr-code.jpg",
         "image_mobile": "shopify://shop_images/fashion-model-in-pink.jpg",
         "image_priority": true,
         "overlay_color": "#000000",
-        "overlay_opacity": 40,
+        "overlay_opacity": 35,
         "text_color": "#ffffff",
         "background_color": "#111111",
         "btn_primary_bg": "#000000",
@@ -54,9 +59,111 @@
         "content_align_horizontal": "left",
         "text_alignment": "left"
       }
+    },
+    "collections_signature": {
+      "type": "collections-signature",
+      "blocks": {
+        "collection_card_mineral": {
+          "type": "collection_card",
+          "settings": {
+            "title": "Éclats minéraux",
+            "text": "Des bijoux aux reliefs doux, inspirés des strates de pierre et des nuances naturelles.",
+            "link": "shopify://collections/all",
+            "link_label": "Voir la collection"
+          }
+        },
+        "collection_card_atelier": {
+          "type": "collection_card",
+          "settings": {
+            "title": "Signatures d'atelier",
+            "text": "Des formes sculpturales réalisées en petite série, avec une finition artisanale précise.",
+            "link": "shopify://collections/all",
+            "link_label": "Explorer"
+          }
+        },
+        "collection_card_heritage": {
+          "type": "collection_card",
+          "settings": {
+            "title": "Héritage contemporain",
+            "text": "Des pièces pensées pour durer, entre sobriété éditoriale et présence subtile.",
+            "link": "shopify://collections/all",
+            "link_label": "Découvrir"
+          }
+        }
+      },
+      "block_order": [
+        "collection_card_mineral",
+        "collection_card_atelier",
+        "collection_card_heritage"
+      ],
+      "settings": {
+        "eyebrow": "Collections signature",
+        "heading": "Trois univers joailliers pour un style intemporel",
+        "text": "<p>Une sélection premium conçue autour de la matière, du geste artisanal et d'une élégance discrète.</p>",
+        "columns_desktop": "3",
+        "background_style": "warm"
+      }
+    },
+    "story_split": {
+      "type": "story-split",
+      "settings": {
+        "eyebrow": "Notre histoire",
+        "heading": "Une maison fictive née du dialogue entre pierre et métal",
+        "text": "<p>Notre vision associe savoir-faire artisanal et composition éditoriale: des bijoux qui racontent la matière, sans artifice.</p>",
+        "image_alt": "Artisan façonnant un bijou en atelier",
+        "image_position": "right",
+        "button_label": "Lire l'histoire",
+        "button_link": "shopify://pages/notre-histoire",
+        "background_style": "default",
+        "spacing_size": "medium"
+      }
+    },
+    "material_story": {
+      "type": "material-story",
+      "blocks": {
+        "material_item_stone": {
+          "type": "material_item",
+          "settings": {
+            "title": "Sélection des pierres",
+            "text": "Chaque pierre est choisie pour sa profondeur, ses nuances naturelles et sa structure.",
+            "short_label": "Minéral"
+          }
+        },
+        "material_item_metal": {
+          "type": "material_item",
+          "settings": {
+            "title": "Travail du métal",
+            "text": "Le métal est façonné en petites séries afin de préserver sa texture et sa lumière.",
+            "short_label": "Métal"
+          }
+        },
+        "material_item_finish": {
+          "type": "material_item",
+          "settings": {
+            "title": "Finitions à la main",
+            "text": "Les finitions sont ajustées manuellement pour garantir confort, équilibre et longévité.",
+            "short_label": "Geste"
+          }
+        }
+      },
+      "block_order": [
+        "material_item_stone",
+        "material_item_metal",
+        "material_item_finish"
+      ],
+      "settings": {
+        "eyebrow": "Matières & fabrication",
+        "heading": "La substance derrière chaque pièce",
+        "text": "<p>Une approche artisanale qui valorise le temps, la précision et la beauté naturelle des matériaux.</p>",
+        "layout": "grid",
+        "background_style": "contrast"
+      }
     }
   },
   "order": [
-    "main"
+    "hero_premium",
+    "collections_signature",
+    "story_split",
+    "material_story"
   ]
 }
