@@ -3,7 +3,11 @@
     <h1>{{ 'templates.search.title' | t }}</h1>
 
     <form action="{{ routes.search_url }}" method="get" role="search">
+      <label for="Search-In-Template" class="visually-hidden">
+        {{ 'general.search.search' | t }}
+      </label>
       <input
+        id="Search-In-Template"
         type="search"
         name="q"
         value="{{ search.terms | escape }}"
@@ -14,13 +18,21 @@
 
     {%- if search.performed -%}
       {%- if search.results_count > 0 -%}
-        <ul class="search-results" role="list">
-          {%- for item in search.results -%}
-            <li>
-              <a href="{{ item.url }}">{{ item.title }}</a>
-            </li>
-          {%- endfor -%}
-        </ul>
+        {%- paginate search.results by 24 -%}
+          <ul class="search-results" role="list">
+            {%- for item in search.results -%}
+              <li>
+                <a href="{{ item.url }}">{{ item.title }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- if paginate.pages > 1 -%}
+            <nav aria-label="Search pagination">
+              {{ paginate | default_pagination }}
+            </nav>
+          {%- endif -%}
+        {%- endpaginate -%}
       {%- else -%}
         <p>{{ 'templates.search.no_results' | t }}</p>
       {%- endif -%}

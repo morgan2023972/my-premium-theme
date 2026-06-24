@@ -18,14 +18,13 @@
   assign image_loading = 'lazy'
   assign image_fetchpriority = ''
   assign mobile_image = section.settings.image_mobile | default: section.settings.image
-  assign mobile_image_alt = mobile_image.alt | escape
-  assign desktop_image_alt = section.settings.image.alt | escape
+  assign hero_image_alt = section.settings.image.alt | default: mobile_image.alt | escape
   if image_priority
     assign image_loading = 'eager'
     assign image_fetchpriority = 'high'
   endif
   assign has_image = false
-  if section.settings.image != blank
+  if section.settings.image != blank or section.settings.image_mobile != blank
     assign has_image = true
   endif
 -%}
@@ -58,6 +57,12 @@
   .premium-hero.premium-hero--{{ section.id }} .premium-hero__media {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .premium-hero.premium-hero--{{ section.id }} .premium-hero__picture {
+    display: block;
     width: 100%;
     height: 100%;
   }
@@ -164,14 +169,8 @@
     border-color: {{ btn_secondary_border }};
   }
 
-  /* Mobile image override */
-  .premium-hero.premium-hero--{{ section.id }} .premium-hero__media--mobile { display: block; }
-  .premium-hero.premium-hero--{{ section.id }} .premium-hero__media--desktop { display: none; }
-
   @media screen and (min-width: 750px) {
     .premium-hero.premium-hero--{{ section.id }} .premium-hero__content { padding: 5rem 3rem; }
-    .premium-hero.premium-hero--{{ section.id }} .premium-hero__media--mobile { display: none; }
-    .premium-hero.premium-hero--{{ section.id }} .premium-hero__media--desktop { display: block; }
   }
 
   @media screen and (min-width: 1200px) {
@@ -183,55 +182,43 @@
 
   {%- if has_image -%}
     <div class="premium-hero__media">
+      <picture class="premium-hero__picture">
+        {%- if section.settings.image != blank -%}
+          <source
+            media="(min-width: 750px)"
+            srcset="
+              {{ section.settings.image | image_url: width: 750 }} 750w,
+              {{ section.settings.image | image_url: width: 1100 }} 1100w,
+              {{ section.settings.image | image_url: width: 1500 }} 1500w,
+              {{ section.settings.image | image_url: width: 1920 }} 1920w
+            "
+            sizes="100vw"
+          >
+        {%- endif -%}
 
-      {%- comment -%} Image mobile {%- endcomment -%}
-      {%- if image_fetchpriority != blank -%}
-        {{
-          mobile_image
-          | image_url: width: 768
-          | image_tag:
-            loading: image_loading,
-            fetchpriority: image_fetchpriority,
-            class: 'premium-hero__media--mobile',
-            alt: mobile_image_alt,
-            widths: '375, 550, 768'
-        }}
-      {%- else -%}
-        {{
-          mobile_image
-          | image_url: width: 768
-          | image_tag:
-            loading: image_loading,
-            class: 'premium-hero__media--mobile',
-            alt: mobile_image_alt,
-            widths: '375, 550, 768'
-        }}
-      {%- endif -%}
-
-      {%- comment -%} Image desktop {%- endcomment -%}
-      {%- if image_fetchpriority != blank -%}
-        {{
-          section.settings.image
-          | image_url: width: 1920
-          | image_tag:
-            loading: image_loading,
-            fetchpriority: image_fetchpriority,
-            class: 'premium-hero__media--desktop',
-            alt: desktop_image_alt,
-            widths: '750, 1100, 1500, 1920'
-        }}
-      {%- else -%}
-        {{
-          section.settings.image
-          | image_url: width: 1920
-          | image_tag:
-            loading: image_loading,
-            class: 'premium-hero__media--desktop',
-            alt: desktop_image_alt,
-            widths: '750, 1100, 1500, 1920'
-        }}
-      {%- endif -%}
-
+        {%- if image_fetchpriority != blank -%}
+          {{
+            mobile_image
+            | image_url: width: 768
+            | image_tag:
+              loading: image_loading,
+              fetchpriority: image_fetchpriority,
+              alt: hero_image_alt,
+              widths: '375, 550, 768',
+              sizes: '100vw'
+          }}
+        {%- else -%}
+          {{
+            mobile_image
+            | image_url: width: 768
+            | image_tag:
+              loading: image_loading,
+              alt: hero_image_alt,
+              widths: '375, 550, 768',
+              sizes: '100vw'
+          }}
+        {%- endif -%}
+      </picture>
     </div>
 
     <div class="premium-hero__overlay" aria-hidden="true"></div>

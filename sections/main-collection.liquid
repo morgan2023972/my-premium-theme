@@ -10,13 +10,21 @@
       {%- endif -%}
 
       {%- if collection.products_count > 0 -%}
-        <ul class="collection-product-list" role="list">
-          {%- for product in collection.products -%}
-            <li>
-              <a href="{{ product.url }}">{{ product.title }}</a>
-            </li>
-          {%- endfor -%}
-        </ul>
+        {%- paginate collection.products by 24 -%}
+          <ul class="collection-product-list" role="list">
+            {%- for product in collection.products -%}
+              <li>
+                <a href="{{ product.url }}">{{ product.title }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- if paginate.pages > 1 -%}
+            <nav aria-label="Collection pagination">
+              {{ paginate | default_pagination }}
+            </nav>
+          {%- endif -%}
+        {%- endpaginate -%}
       {%- else -%}
         <p>{{ 'collections.general.no_matches' | t }}</p>
       {%- endif -%}
