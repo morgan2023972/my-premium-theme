@@ -1,0 +1,273 @@
+{%- liquid
+  assign columns_desktop = section.settings.columns_desktop | default: '3'
+  assign background_style = section.settings.background_style | default: 'default'
+-%}
+
+<style>
+  .collections-signature--{{ section.id }} {
+    position: relative;
+  }
+
+  .collections-signature--{{ section.id }}.collections-signature--bg-default {
+    background: var(--color-bg, #f6f4ef);
+  }
+
+  .collections-signature--{{ section.id }}.collections-signature--bg-warm {
+    background: linear-gradient(180deg, #f3eee4 0%, #f9f6f0 100%);
+  }
+
+  .collections-signature--{{ section.id }}.collections-signature--bg-soft {
+    background: linear-gradient(180deg, #f7f5f1 0%, #f1ede7 100%);
+  }
+
+  .collections-signature--{{ section.id }} .collections-signature__header {
+    margin-bottom: clamp(1.75rem, 4vw, 3rem);
+    max-width: 72ch;
+  }
+
+  .collections-signature--{{ section.id }} .collections-signature__grid {
+    display: grid;
+    gap: clamp(1rem, 2.4vw, 1.5rem);
+    grid-template-columns: 1fr;
+  }
+
+  .collections-signature--{{ section.id }} .collections-signature__card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .collections-signature--{{ section.id }} .collections-signature__media {
+    --media-ratio: 4 / 5;
+  }
+
+  .collections-signature--{{ section.id }} .collections-signature__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .collections-signature--{{ section.id }} .collections-signature__title {
+    margin: 0;
+    color: var(--color-text, #1f1d1a);
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+    line-height: 1.2;
+    font-weight: 500;
+  }
+
+  .collections-signature--{{ section.id }} .collections-signature__text {
+    margin: 0;
+    color: var(--color-text-muted, #6e6a62);
+    line-height: 1.65;
+  }
+
+  .collections-signature--{{ section.id }} .collections-signature__cta {
+    margin-top: auto;
+    padding-top: 0.25rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .collections-signature--{{ section.id }} .collections-signature__grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .collections-signature--{{ section.id }} .collections-signature__grid--4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<section class="collections-signature collections-signature--{{ section.id }} collections-signature--bg-{{ background_style }} section-spacing" aria-label="{{ section.settings.heading | default: section.settings.eyebrow | escape }}">
+  <div class="page-width">
+    <div class="collections-signature__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="premium-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="premium-heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <p class="premium-text">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="collections-signature__grid collections-signature__grid--{{ columns_desktop }}" role="list">
+      {%- for block in section.blocks -%}
+        <article class="collections-signature__card premium-card" role="listitem" {{ block.shopify_attributes }}>
+          <div class="collections-signature__media media-ratio">
+            {%- if block.settings.image != blank -%}
+              {%- assign card_alt = block.settings.image.alt | default: block.settings.title | escape -%}
+              {{
+                block.settings.image
+                | image_url: width: 1200
+                | image_tag:
+                  loading: 'lazy',
+                  alt: card_alt,
+                  widths: '480, 720, 960, 1200',
+                  sizes: '(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 100vw'
+              }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+
+          {%- if block.settings.title != blank -%}
+            <h3 class="collections-signature__title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+
+          {%- if block.settings.text != blank -%}
+            <p class="collections-signature__text">{{ block.settings.text }}</p>
+          {%- endif -%}
+
+          {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+            <div class="collections-signature__cta">
+              <a href="{{ block.settings.link }}" class="premium-button premium-button--secondary">
+                {{ block.settings.link_label | escape }}
+              </a>
+            </div>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections signature",
+  "tag": "section",
+  "class": "section-collections-signature",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Signature collections"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our curated jewelry lines"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Discover artisanal collections shaped by mineral textures, timeless silhouettes, and a discreet luxury approach.</p>"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        {
+          "value": "3",
+          "label": "3 columns"
+        },
+        {
+          "value": "4",
+          "label": "4 columns"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background style",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "warm",
+          "label": "Warm"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Collection title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Short editorial description for this collection."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Explore"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections signature",
+      "blocks": [
+        {
+          "type": "collection_card",
+          "settings": {
+            "title": "Stone signatures",
+            "text": "Natural stones with calm tones and sculptural details.",
+            "link_label": "Discover"
+          }
+        },
+        {
+          "type": "collection_card",
+          "settings": {
+            "title": "Golden traces",
+            "text": "Hand-finished metallic pieces inspired by raw textures.",
+            "link_label": "View line"
+          }
+        },
+        {
+          "type": "collection_card",
+          "settings": {
+            "title": "Everyday heirlooms",
+            "text": "Timeless forms designed for daily elegance.",
+            "link_label": "Browse"
+          }
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index"]
+  }
+}
+{% endschema %}
