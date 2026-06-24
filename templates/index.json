@@ -35,7 +35,11 @@
           }
         }
       },
-      "block_order": ["badge_intro", "cta_collection", "cta_savoir_faire"],
+      "block_order": [
+        "badge_intro",
+        "cta_collection",
+        "cta_savoir_faire"
+      ],
       "settings": {
         "heading_tag": "h1",
         "heading": "Bijoux artisanaux aux lignes intemporelles",
@@ -158,12 +162,27 @@
         "layout": "grid",
         "background_style": "contrast"
       }
+    },
+    "appointment_visit_cta_ynJgBL": {
+      "type": "appointment-visit-cta",
+      "name": "Appointment visit CTA",
+      "settings": {
+        "eyebrow": "Rendez-vous privé",
+        "heading": "Rencontrez notre atelier sur rendez-vous",
+        "text": "<p>Planifiez une consultation privée pour découvrir nos pièces, comprendre les matières et choisir un bijou à votre rythme.</p>",
+        "button_label": "Prendre rendez-vous",
+        "button_link": "",
+        "secondary_button_label": "Visiter l'atelier",
+        "secondary_button_link": "",
+        "background_style": "default"
+      }
     }
   },
   "order": [
     "hero_premium",
     "collections_signature",
     "story_split",
-    "material_story"
+    "material_story",
+    "appointment_visit_cta_ynJgBL"
   ]
 }
