@@ -1,5 +1,96 @@
-node_modules
+# -----------------------------
+# Dependencies
+# -----------------------------
+node_modules/
+
+# -----------------------------
+# Environment variables / secrets
+# -----------------------------
 .env
+.env.*
+!.env.example
+
+# -----------------------------
+# Shopify CLI / local state
+# -----------------------------
+.shopify/
+.shopify-cli/
+
+# Local Shopify theme configs
+shopify.theme.toml
+shopify.theme.*.toml
+*.myshopify.com.json
+
+# -----------------------------
+# AI / Copilot / Shopify skills local files
+# -----------------------------
+.agents/
+.skills/
+skills-lock.json
+.copilot/
+.ai/
+.prompts.local/
+*.prompt.local.md
+
+# -----------------------------
+# VS Code local config
+# -----------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+
+# MCP local config with machine-specific paths
+.vscode/mcp.json
+
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# -----------------------------
+# Build / cache / temporary files
+# -----------------------------
+dist/
+build/
+.cache/
+.tmp/
+temp/
+tmp/
+coverage/
+
+# -----------------------------
+# Reports
+# -----------------------------
+reports/
+lighthouse-report/
+lighthouse-results/
+playwright-report/
+test-results/
+
+# -----------------------------
+# Generated archives / exports
+# -----------------------------
+*.zip
+*.tar
+*.tar.gz
+
+# -----------------------------
+# Backups
+# -----------------------------
+backup/
+backups/
+theme-backup/
+theme_export/
+theme-export/
+
+# -----------------------------
+# OS files
+# -----------------------------
 .DS_Store
-dist
-.shopify
+Thumbs.db
+desktop.ini
