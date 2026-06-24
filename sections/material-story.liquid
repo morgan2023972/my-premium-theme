@@ -1,0 +1,316 @@
+{%- liquid
+  assign layout_mode = section.settings.layout | default: 'grid'
+  assign background_style = section.settings.background_style | default: 'default'
+-%}
+
+<style>
+  .material-story--{{ section.id }} {
+    position: relative;
+  }
+
+  .material-story--{{ section.id }}.material-story--bg-default {
+    background: var(--color-bg, #f6f4ef);
+    color: var(--color-text, #1f1d1a);
+  }
+
+  .material-story--{{ section.id }}.material-story--bg-warm {
+    background: linear-gradient(180deg, #f4efe5 0%, #f9f6ef 100%);
+    color: var(--color-text, #1f1d1a);
+  }
+
+  .material-story--{{ section.id }}.material-story--bg-contrast {
+    background: #2a251f;
+    color: #f3ede2;
+  }
+
+  .material-story--{{ section.id }} .material-story__header {
+    max-width: 72ch;
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .material-story--{{ section.id }} .material-story__intro {
+    margin: 0;
+  }
+
+  .material-story--{{ section.id }} .material-story__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 2.8vw, 1.6rem);
+  }
+
+  .material-story--{{ section.id }} .material-story__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    height: 100%;
+  }
+
+  .material-story--{{ section.id }} .material-story__label {
+    margin: 0;
+    color: var(--color-text-muted, #6e6a62);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .material-story--{{ section.id }} .material-story__title {
+    margin: 0;
+    color: var(--color-text, #1f1d1a);
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    line-height: 1.2;
+    font-weight: 500;
+  }
+
+  .material-story--{{ section.id }} .material-story__text {
+    margin: 0;
+    color: var(--color-text-muted, #6e6a62);
+    line-height: 1.68;
+  }
+
+  .material-story--{{ section.id }} .material-story__media {
+    --media-ratio: 4 / 5;
+    border-radius: 0.45rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border, #d9d2c7);
+    margin-bottom: 0.2rem;
+  }
+
+  .material-story--{{ section.id }} .material-story__media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .material-story--{{ section.id }}.material-story--layout-editorial .material-story__item {
+    padding: clamp(1.1rem, 2.4vw, 1.6rem);
+    border: 1px solid var(--color-border, #d9d2c7);
+    border-radius: 0.65rem;
+    background: var(--color-surface, #fdfcf9);
+  }
+
+  .material-story--{{ section.id }}.material-story--bg-contrast .premium-eyebrow {
+    color: rgba(243, 237, 226, 0.74);
+  }
+
+  .material-story--{{ section.id }}.material-story--bg-contrast .premium-heading,
+  .material-story--{{ section.id }}.material-story--bg-contrast .material-story__intro,
+  .material-story--{{ section.id }}.material-story--bg-contrast .material-story__title,
+  .material-story--{{ section.id }}.material-story--bg-contrast .material-story__text,
+  .material-story--{{ section.id }}.material-story--bg-contrast .material-story__label {
+    color: #f3ede2;
+  }
+
+  .material-story--{{ section.id }}.material-story--bg-contrast .material-story__item,
+  .material-story--{{ section.id }}.material-story--bg-contrast .material-story__media {
+    border-color: rgba(243, 237, 226, 0.22);
+  }
+
+  .material-story--{{ section.id }}.material-story--bg-contrast.material-story--layout-editorial .material-story__item {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  @media screen and (min-width: 750px) {
+    .material-story--{{ section.id }} .material-story__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .material-story--{{ section.id }}.material-story--layout-grid .material-story__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .material-story--{{ section.id }}.material-story--layout-grid .material-story__list.material-story__list--count-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .material-story--{{ section.id }}.material-story--layout-editorial .material-story__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.4rem, 3vw, 2rem);
+    }
+  }
+</style>
+
+<section class="material-story material-story--{{ section.id }} material-story--bg-{{ background_style }} material-story--layout-{{ layout_mode }} section-spacing" aria-label="{{ section.settings.heading | default: section.settings.eyebrow | escape }}">
+  <div class="page-width">
+    <header class="material-story__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="premium-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="premium-heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <div class="material-story__intro premium-text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </header>
+
+    <div class="material-story__list material-story__list--count-{{ section.blocks.size }}" role="list">
+      {%- for block in section.blocks -%}
+        <article class="material-story__item" role="listitem" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {%- assign item_alt = block.settings.image.alt | default: block.settings.title | escape -%}
+            <div class="material-story__media media-ratio">
+              {{
+                block.settings.image
+                | image_url: width: 1200
+                | image_tag:
+                  loading: 'lazy',
+                  alt: item_alt,
+                  widths: '480, 720, 960, 1200',
+                  sizes: '(min-width: 990px) 25vw, (min-width: 750px) 50vw, 100vw'
+              }}
+            </div>
+          {%- endif -%}
+
+          {%- if block.settings.short_label != blank -%}
+            <p class="material-story__label">{{ block.settings.short_label | escape }}</p>
+          {%- endif -%}
+
+          {%- if block.settings.title != blank -%}
+            <h3 class="material-story__title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+
+          {%- if block.settings.text != blank -%}
+            <p class="material-story__text">{{ block.settings.text }}</p>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Material story",
+  "tag": "section",
+  "class": "section-material-story",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Craft and material"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The substance behind every piece"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Our jewelry is shaped through a careful dialogue between mineral matter, artisanal gesture, and timeless proportion.</p>"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "editorial",
+          "label": "Editorial"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background style",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "warm",
+          "label": "Warm"
+        },
+        {
+          "value": "contrast",
+          "label": "Contrast"
+        }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "material_item",
+      "name": "Material item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Raw stone selection"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Each stone is selected for depth, tone, and natural character before entering the atelier."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "short_label",
+          "label": "Short label",
+          "default": "Mineral"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Material story",
+      "blocks": [
+        {
+          "type": "material_item",
+          "settings": {
+            "short_label": "Mineral",
+            "title": "Stone curation",
+            "text": "Natural stones are chosen for subtle color shifts and structural integrity."
+          }
+        },
+        {
+          "type": "material_item",
+          "settings": {
+            "short_label": "Metal",
+            "title": "Hand-finished metal",
+            "text": "Metals are worked in small batches to preserve texture and light response."
+          }
+        },
+        {
+          "type": "material_item",
+          "settings": {
+            "short_label": "Gesture",
+            "title": "Artisanal assembly",
+            "text": "Every final detail is adjusted by hand to ensure balance and comfort."
+          }
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index"]
+  }
+}
+{% endschema %}
