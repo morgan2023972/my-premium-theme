@@ -1,0 +1,225 @@
+<style>
+  .appointment-visit-cta--{{ section.id }} {
+    position: relative;
+  }
+
+  .appointment-visit-cta--{{ section.id }}.appointment-visit-cta--bg-default {
+    background: var(--color-bg, #f6f4ef);
+    color: var(--color-text, #1f1d1a);
+  }
+
+  .appointment-visit-cta--{{ section.id }}.appointment-visit-cta--bg-warm {
+    background: linear-gradient(180deg, #f4efe6 0%, #f9f5ee 100%);
+    color: var(--color-text, #1f1d1a);
+  }
+
+  .appointment-visit-cta--{{ section.id }}.appointment-visit-cta--bg-dark {
+    background: #1f1d1a;
+    color: #f2ede3;
+  }
+
+  .appointment-visit-cta--{{ section.id }} .appointment-visit-cta__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.25rem, 3.5vw, 2.5rem);
+    align-items: center;
+    padding: clamp(1.1rem, 3vw, 2rem);
+    border: 1px solid var(--color-border, #d9d2c7);
+    border-radius: 0.75rem;
+    background: var(--color-surface, #fdfcf9);
+  }
+
+  .appointment-visit-cta--{{ section.id }}.appointment-visit-cta--bg-dark .appointment-visit-cta__inner {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(242, 237, 227, 0.22);
+  }
+
+  .appointment-visit-cta--{{ section.id }} .appointment-visit-cta__content {
+    max-width: 62ch;
+  }
+
+  .appointment-visit-cta--{{ section.id }} .appointment-visit-cta__text {
+    margin: 0;
+  }
+
+  .appointment-visit-cta--{{ section.id }} .appointment-visit-cta__actions {
+    margin-top: 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .appointment-visit-cta--{{ section.id }} .appointment-visit-cta__media {
+    --media-ratio: 5 / 4;
+    border-radius: 0.6rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border, #d9d2c7);
+  }
+
+  .appointment-visit-cta--{{ section.id }}.appointment-visit-cta--bg-dark .appointment-visit-cta__media {
+    border-color: rgba(242, 237, 227, 0.22);
+  }
+
+  .appointment-visit-cta--{{ section.id }} .appointment-visit-cta__media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .appointment-visit-cta--{{ section.id }}.appointment-visit-cta--bg-dark .premium-eyebrow {
+    color: rgba(242, 237, 227, 0.75);
+  }
+
+  .appointment-visit-cta--{{ section.id }}.appointment-visit-cta--bg-dark .premium-heading,
+  .appointment-visit-cta--{{ section.id }}.appointment-visit-cta--bg-dark .appointment-visit-cta__text {
+    color: #f2ede3;
+  }
+
+  .appointment-visit-cta--{{ section.id }}.appointment-visit-cta--bg-dark .premium-button--secondary {
+    color: #f2ede3;
+    border-color: rgba(242, 237, 227, 0.5);
+  }
+
+  @media screen and (min-width: 990px) {
+    .appointment-visit-cta--{{ section.id }} .appointment-visit-cta__inner {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      padding: clamp(1.5rem, 3.2vw, 2.5rem);
+    }
+  }
+</style>
+
+<section class="appointment-visit-cta appointment-visit-cta--{{ section.id }} appointment-visit-cta--bg-{{ section.settings.background_style }} section-spacing" aria-label="{{ section.settings.heading | default: section.settings.eyebrow | escape }}">
+  <div class="page-width">
+    <div class="appointment-visit-cta__inner">
+      <div class="appointment-visit-cta__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="premium-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="premium-heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="appointment-visit-cta__text premium-text">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank or section.settings.secondary_button_label != blank and section.settings.secondary_button_link != blank -%}
+          <div class="appointment-visit-cta__actions">
+            {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+              <a href="{{ section.settings.button_link }}" class="premium-button">
+                {{ section.settings.button_label | escape }}
+              </a>
+            {%- endif -%}
+
+            {%- if section.settings.secondary_button_label != blank and section.settings.secondary_button_link != blank -%}
+              <a href="{{ section.settings.secondary_button_link }}" class="premium-button premium-button--secondary">
+                {{ section.settings.secondary_button_label | escape }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.image != blank -%}
+        <div class="appointment-visit-cta__media media-ratio">
+          {%- assign cta_image_alt = section.settings.image.alt | default: section.settings.heading | escape -%}
+          {{
+            section.settings.image
+            | image_url: width: 1400
+            | image_tag:
+              loading: 'lazy',
+              alt: cta_image_alt,
+              widths: '540, 720, 960, 1200, 1400',
+              sizes: '(min-width: 990px) 35vw, 100vw'
+          }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Appointment visit CTA",
+  "tag": "section",
+  "class": "section-appointment-visit-cta",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Rendez-vous privé"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Rencontrez notre atelier sur rendez-vous"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Planifiez une consultation privée pour découvrir nos pièces, comprendre les matières et choisir un bijou à votre rythme.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Prendre rendez-vous"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label",
+      "default": "Visiter l'atelier"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background style",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "warm",
+          "label": "Warm"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        }
+      ],
+      "default": "default"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Appointment visit CTA"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["index"]
+  }
+}
+{% endschema %}
